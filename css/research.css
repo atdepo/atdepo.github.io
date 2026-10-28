@@ -1,161 +1,281 @@
-/* Research Section with Solid Design */
-.research {
-    background-color: white;
-    position: relative;
-    background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20v20H0V0zm10 10h10v10H10V10zm-5 5h5v5H5v-5z' fill='%234D6DE3' fill-opacity='0.03'/%3E%3C/svg%3E");
+/* research.css — Research page: area cards with icon badges and related-publication lists.
+   Shared tokens and components come from base.css. Mobile-first; breakpoints at 40rem and 48rem. */
+
+/* ---- Hero: in-page links to each area ---------------------------------- */
+
+.hero__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.5rem;
 }
 
-.research-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 2.5rem;
-    max-width: 1200px;
-    margin: 0 auto;
+.hero__jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  padding: .45em 1em .45em .75em;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: .9rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.research-item {
-    background: var(--card-bg);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(77, 109, 227, 0.08);
-    transition: var(--transition);
-    flex-direction: column;
-    height: 97%;
-    border: 3px solid var(--border-color);
-    padding: 2rem 1.8rem;
-    position: relative;
-    z-index: 1;
+.hero__jump a:hover {
+  border-color: var(--teal-400);
+  background-color: rgba(56, 182, 190, .14);
 }
 
-/* Add a distinctive side border for personality */
-.research-item::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 8px;
-    height: 100%;
-    background: var(--primary-gradient);
-    transition: var(--transition);
+.hero__jump i {
+  font-size: .9em;
+  color: var(--teal-400);
 }
 
-.research-item:hover {
-    transform: translateY(-10px);
-    border-color: rgba(77, 109, 227, 0.2);
-    box-shadow: 0 20px 40px rgba(107, 77, 227, 0.15);
+/* ---- Area cards -------------------------------------------------------- */
+
+.areas {
+  display: grid;
+  gap: 1.25rem;
 }
 
-.research-item:hover::before {
-    width: 12px;
+.area {
+  display: grid;
+  gap: .75rem 1.5rem;
+  padding: 1.5rem 1.25rem;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+  transition: none; /* :target highlight must not animate */
 }
 
-/* Create a decorative corner element */
-.research-item::after {
-    content: '';
-    position: absolute;
-    top: 0;
+.area:target {
+  border-color: var(--teal-400);
+  box-shadow: 0 0 0 1px var(--teal-400), var(--shadow-sm);
+}
+
+.area__icon {
+  margin: 0;
+}
+
+.area__main {
+  min-width: 0;
+}
+
+.area__title {
+  margin-bottom: .6rem;
+}
+
+.area__desc {
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+/* ---- Related publications --------------------------------------------- */
+
+.related {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.related__label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .5rem;
+  font-family: var(--font-display);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.related__label i {
+  color: var(--teal-600);
+}
+
+.related__count {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: .05em .45em;
+  border-radius: var(--radius-pill);
+  background-color: var(--teal-100);
+  color: var(--teal-800);
+  font-size: .78rem;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.related__list {
+  list-style: none;
+}
+
+.related__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .25rem .85rem;
+  padding: .85rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.related__item:first-child {
+  border-top: 0;
+}
+
+.related__item:last-child {
+  padding-bottom: 0;
+}
+
+.related__item .key {
+  margin-top: .2em;
+}
+
+.related__body {
+  min-width: 0;
+}
+
+.related__title {
+  display: inline;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.related__title:hover {
+  color: var(--teal-700);
+  text-decoration: underline;
+  text-decoration-color: var(--teal-200);
+}
+
+.related__meta {
+  margin-top: .15rem;
+}
+
+.related__meta .tag {
+  margin-left: .25em;
+  vertical-align: middle;
+}
+
+.related__empty {
+  padding: .9rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-3);
+  font-style: italic;
+}
+
+/* ---- Closing CTA ------------------------------------------------------- */
+
+.research__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--teal-50);
+}
+
+.research__cta-text {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* ---- Breakpoints ------------------------------------------------------- */
+
+@media (min-width: 40rem) {
+  .area {
+    padding: 2rem 1.75rem;
+  }
+
+  .research__cta {
+    padding: 1.75rem 2rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .areas {
+    gap: 1.75rem;
+  }
+
+  .area {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0 1.75rem;
+    padding: 2.5rem 2.25rem;
+  }
+
+  .related__item {
+    column-gap: 1rem;
+  }
+}
+
+/* ---- Hero scene: a floating lab ---------------------------------------- */
+/* Five research-area glyphs drift on the right of the band, joined by a dashed
+   constellation line; bubbles rise from the flask tile (base.css). */
+
+.research .hero__scene {
+  display: none;
+}
+
+@keyframes bob {
+  from { transform: translateY(-7px) rotate(-7deg); }
+  to   { transform: translateY(7px) rotate(7deg); }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -40; }
+}
+
+@media (min-width: 64rem) {
+  .research .hero__scene {
+    display: block;
+    left: auto;
     right: 0;
-    width: 30px;
-    height: 30px;
-    background: var(--accent-color);
-    clip-path: polygon(100% 0, 0 0, 100% 100%);
-    opacity: 0.7;
-    transition: var(--transition);
-}
+    width: 24rem;
+  }
 
-.research-item:hover::after {
-    width: 40px;
-    height: 40px;
-    background: var(--secondary-color);
-}
+  .research .hero__jump {
+    max-width: calc(100% - 24rem);
+  }
 
-.research-icon {
-    font-size: 3rem;
-    margin-bottom: 1.5rem;
-    text-align: center;
-    width: 85px;
-    height: 85px;
+  .research .hero__scene polyline {
+    stroke: var(--teal-400);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 7;
+    stroke-linecap: round;
+    opacity: .5;
+    animation: dash 3s linear infinite;
+  }
+
+  .orbit {
+    position: absolute;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 1.5rem;
-    color: var(--primary-color);
-    transition: var(--transition);
-    position: relative;
-    z-index: 1;
-}
+    width: 2.7rem;
+    height: 2.7rem;
+    margin: -1.35rem 0 0 -1.35rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    box-shadow: 0 12px 22px -12px rgba(0, 0, 0, .7);
+    animation: bob 4.5s ease-in-out infinite alternate;
+  }
 
-/* Create a solid background with outline for the icon */
-.research-icon::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(77, 109, 227, 0.1);
-    border-radius: 16px;
-    z-index: -1;
-    transition: var(--transition);
-}
+  .orbit--teal  { background-color: rgba(56, 182, 190, .22); color: var(--teal-400); }
+  .orbit--amber { background-color: rgba(243, 185, 77, .22); color: var(--amber); }
+  .orbit--plum  { background-color: rgba(94, 77, 178, .4);   color: #CFC6F7; }
+  .orbit--coral { background-color: rgba(210, 82, 79, .28);  color: #F4A09D; }
 
-.research-icon::after {
-    content: '';
-    position: absolute;
-    top: -5px;
-    left: -5px;
-    right: -5px;
-    bottom: -5px;
-    border: 2px dashed rgba(77, 109, 227, 0.3);
-    border-radius: 20px;
-    z-index: -2;
-    transition: var(--transition);
-}
-
-.research-item:hover .research-icon {
-    color: var(--secondary-color);
-    transform: scale(1.1) rotate(5deg);
-}
-
-.research-item:hover .research-icon::before {
-    background: rgba(107, 77, 227, 0.15);
-    transform: rotate(-5deg);
-}
-
-.research-item:hover .research-icon::after {
-    border-color: var(--secondary-color);
-    transform: rotate(-8deg);
-}
-
-.research-content {
-    flex: 1;
-}
-
-.research-content h3 {
-    color: var(--primary-color);
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
-    position: relative;
-    text-align: center;
-    padding-bottom: 0.8rem;
-}
-
-.research-content h3::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 40px;
-    height: 3px;
-    background: var(--secondary-gradient);
-    border-radius: 2px;
-}
-
-.research-content p {
-    margin-bottom: 0;
-    color: var(--light-text);
-    line-height: 1.7;
-    font-size: 1rem;
-    text-align: center;
+  .orbit:nth-of-type(1) { left: 12%; top: 22%; animation-delay: -.4s; }
+  .orbit:nth-of-type(2) { left: 46%; top: 12%; animation-delay: -1.6s; }
+  .orbit:nth-of-type(3) { left: 80%; top: 30%; animation-delay: -2.9s; }
+  .orbit:nth-of-type(4) { left: 64%; top: 72%; animation-delay: -.9s; }
+  .orbit:nth-of-type(5) { left: 30%; top: 64%; animation-delay: -2.2s; }
 }

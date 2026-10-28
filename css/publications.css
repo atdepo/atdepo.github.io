@@ -1,277 +1,490 @@
-/* Publications Section with Solid Design - Fixed */
+/* publications.css — the bibliography page: stat tiles, toolbar (search + type
+   chips), status line, year groups and the entry cards. Tokens and shared
+   components (.band, .hero, .stats, .chip, .tag, .key, .btn, .link-row, .card,
+   mark, .search-field) come from base.css. Mobile-first.
+
+   Colour code used throughout the page: conference = teal, journal = amber.
+   The page also uses the coral (PDF) and plum (track tags) companions. */
+
 .publications {
-    background-color: var(--light-color);
-    padding: 4rem 0;
+  --key-col: 4.5rem;
 }
 
-.publications .container {
-    position: relative;
-    z-index: 1;
+/* A warmer second glow in the hero sets this page apart from the others. */
+.publications .hero {
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(56, 182, 190, .22), transparent 60%),
+    radial-gradient(28rem 18rem at 5% 115%, rgba(243, 185, 77, .16), transparent 60%);
 }
 
-.publications-controls {
-    display: flex;
-    justify-content: center;
-    margin: 0 auto 2rem;
-    width: 100%;
+/* ---- Stats and toolbar -------------------------------------------------- */
+
+.pub-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .6rem;
 }
 
-.publications-filter {
-    display: inline-flex;
-    gap: 0.5rem;
-    background-color: white;
-    border-radius: 12px;
-    padding: 0.5rem;
-    box-shadow: 0 8px 20px rgba(77, 109, 227, 0.15);
-    border: 2px solid rgba(77, 109, 227, 0.15);
-    position: relative;
-    z-index: 1;
+.pub-stats .stat {
+  padding: .85rem .9rem;
+  border: 0;
 }
 
-.publications-filter-btn {
-    padding: 0.5rem 1.3rem;
-    border: none;
-    border-radius: 8px;
-    background-color: transparent;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    color: var(--light-text);
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: 1;
+.pub-stats .stat__value {
+  font-size: 1.7rem;
 }
 
-.publications-filter-btn.active[data-filter="journal"] {
-    color: white;
-    background-color: #6B4DE3;
-    box-shadow: 0 4px 10px rgba(107, 77, 227, 0.3);
-    transform: translateY(-2px);
+.pub-stats .stat__icon {
+  top: .7rem;
+  right: .75rem;
+  font-size: 1rem;
 }
 
-.publications-filter-btn.active[data-filter="conference"] {
-    color: white;
-    background-color: #E34D9E;
-    box-shadow: 0 4px 10px rgba(227, 77, 158, 0.3);
-    transform: translateY(-2px);
+/* All papers: solid teal. */
+.stat--all {
+  background-color: var(--teal-700);
+  background-image: radial-gradient(14rem 8rem at 100% 0%, rgba(255, 255, 255, .16), transparent 70%);
 }
 
-.publications-filter-btn.active[data-filter="all"] {
-    color: white;
-    background-color: var(--primary-color);
-    box-shadow: 0 4px 10px rgba(77, 109, 227, 0.3);
-    transform: translateY(-2px);
+.stat--all .stat__value { color: #fff; }
+.stat--all .stat__label { color: rgba(255, 255, 255, .78); }
+.stat--all .stat__icon { color: rgba(255, 255, 255, .55); }
+
+/* Conference papers: teal tint. */
+.stat--conference {
+  background-color: var(--teal-100);
 }
 
-.publication-list {
-    max-width: 800px;
-    margin: 0 auto;
+.stat--conference .stat__value { color: var(--teal-800); }
+.stat--conference .stat__label { color: var(--teal-800); opacity: .8; }
+.stat--conference .stat__icon { color: var(--teal-600); }
+
+/* Journal papers: amber tint. */
+.stat--journal {
+  background-color: var(--amber-100);
 }
 
-.publication-item {
-    background-color: var(--card-bg);
-    border-radius: 12px;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 8px 20px rgba(77, 109, 227, 0.1);
-    border-left: 6px solid;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
+.stat--journal .stat__value { color: var(--amber-700); }
+.stat--journal .stat__label { color: var(--amber-700); opacity: .85; }
+.stat--journal .stat__icon { color: #D99A2B; }
+
+.pub-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .75rem;
+  margin: 2rem 0 .5rem;
 }
 
-.publication-item[data-type="journal"] {
-    border-left-color: #6B4DE3;
+.pub-search {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
-.publication-item[data-type="conference"] {
-    border-left-color: #E34D9E;
+.pub-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
 }
 
-.publication-item[data-type="doctoral symposium"] {
-    border-left-color: #E34D9E;
+.pub-chips .chip i {
+  font-size: .85em;
+  color: var(--teal-600);
 }
 
-.publication-content {
-    padding: 1.5rem;
-    position: relative;
+.pub-chips .chip--journal i {
+  color: var(--amber-700);
+}
+
+.pub-chips .chip[aria-pressed="true"] i {
+  color: rgba(255, 255, 255, .85);
+}
+
+/* The pressed chip takes the colour of the type it selects. */
+.pub-chips .chip--journal[aria-pressed="true"] {
+  background-color: var(--amber-700);
+  border-color: var(--amber-700);
+}
+
+.pub-chips .chip--journal:hover {
+  border-color: var(--amber-700);
+  color: var(--amber-700);
+}
+
+.pub-chips .chip--conference[aria-pressed="true"] {
+  background-color: var(--teal-600);
+  border-color: var(--teal-600);
+}
+
+/* Live status: reserves its line so the list does not jump while typing. */
+.pub-status {
+  min-height: 1.5em;
+  margin: 0 0 1.25rem;
+}
+
+.pub-status i {
+  margin-right: .25em;
+  color: var(--teal-600);
+}
+
+/* ---- Empty state -------------------------------------------------------- */
+
+.pub-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  margin-bottom: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  color: var(--ink-2);
+}
+
+.pub-empty__text {
+  margin: 0;
+}
+
+.pub-empty__text i {
+  margin-right: .35em;
+  color: var(--teal-600);
+}
+
+/* ---- Year groups -------------------------------------------------------- */
+
+.pub-year + .pub-year {
+  margin-top: 2.25rem;
+}
+
+/* The year as a solid teal label, then a hairline growing to the right edge. */
+.pub-year__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+  font-variant-numeric: lining-nums;
+}
+
+.pub-year__label {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: .35em .95em;
+  border-radius: var(--radius-pill);
+  background-color: var(--teal-800);
+  color: #fff;
+  letter-spacing: .04em;
+}
+
+.pub-year__label i {
+  font-size: .85em;
+  color: var(--teal-400);
+}
+
+.pub-year__head::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 2px;
+  border-radius: 2px;
+  background-image: linear-gradient(90deg, var(--teal-200), transparent);
+}
+
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  list-style: none;
+}
+
+/* ---- Entries ------------------------------------------------------------ */
+
+/* Each entry carries a colour rail on its left edge: teal for conference
+   papers, amber for journal papers. */
+.pub {
+  --rail: var(--teal-600);
+  --rail-soft: var(--teal-100);
+  --rail-ink: var(--teal-800);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: .5rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+  border-left: 4px solid var(--rail);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.pub--journal {
+  --rail: #E0A63A;
+  --rail-soft: var(--amber-100);
+  --rail-ink: var(--amber-700);
+}
+
+.pub:hover {
+  border-color: var(--line-strong);
+  border-left-color: var(--rail);
+  box-shadow: var(--shadow);
+}
+
+.pub:target {
+  border-color: var(--teal-400);
+  border-left-color: var(--rail);
+  box-shadow: 0 0 0 3px var(--teal-100), var(--shadow);
+}
+
+.pub__key {
+  justify-self: start;
+  align-self: start;
+  margin-top: .1rem;
+  background-color: var(--rail-soft);
+  color: var(--rail-ink);
+}
+
+.pub__body {
+  min-width: 0;
+}
+
+.pub__body p {
+  margin: 0;
+}
+
+.pub__title {
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.pub__authors {
+  margin-top: .35rem;
+  color: var(--ink-2);
+}
+
+.pub__authors b {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pub__venue {
+  margin-top: .15rem;
+  color: var(--ink-2);
+}
+
+.pub__year {
+  font-variant-numeric: lining-nums;
+}
+
+.pub__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .45rem;
+  margin-top: .65rem;
+}
+
+/* Links as small pills so they read as actions, with a coloured glyph each. */
+.pub__links {
+  gap: .5rem;
+  margin-top: .85rem;
+  font-size: .88rem;
+}
+
+.pub__links a {
+  gap: .5em;
+  padding: .35em .85em;
+  border: 1px solid var(--teal-100);
+  border-radius: var(--radius-pill);
+  background-color: var(--teal-50);
+  color: var(--teal-800);
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.pub__links a:hover {
+  border-color: var(--teal-200);
+  background-color: var(--teal-100);
+}
+
+.pub__links i {
+  opacity: 1;
+  color: var(--teal-600);
+}
+
+.pub__link--pdf i {
+  color: var(--coral);
+}
+
+.pub__link--external i {
+  color: var(--plum-700);
+}
+
+/* ---- Responsive --------------------------------------------------------- */
+
+@media (min-width: 40rem) {
+  .pub-stats {
+    gap: .75rem;
+  }
+
+  .pub-stats .stat {
+    padding: 1rem 1.2rem;
+  }
+
+  .pub-stats .stat__value {
+    font-size: 2rem;
+  }
+
+  .pub-toolbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+    margin-top: 2.25rem;
+  }
+
+  .pub-search {
+    flex: 1 1 18rem;
+    max-width: 28rem;
+  }
+
+  /* The key moves into its own column beside the body. */
+  .pub {
+    grid-template-columns: var(--key-col) minmax(0, 1fr);
+    column-gap: 1rem;
+    row-gap: 0;
+    padding: 1.25rem 1.5rem 1.35rem;
+  }
+
+  .pub__key {
+    margin-top: .3rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .pub-toolbar {
+    margin-top: 2.5rem;
+  }
+
+  .pub-year + .pub-year {
+    margin-top: 2.75rem;
+  }
+
+  .pub-year__head {
+    margin-bottom: 1.1rem;
+  }
+
+  .pub {
+    padding: 1.4rem 1.6rem 1.5rem;
+  }
+}
+
+@media print {
+  .pub-toolbar,
+  .pub-status,
+  .pub-empty {
+    display: none;
+  }
+
+  .pub {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
+
+/* ---- Hero scene: a hand of papers and a paper plane --------------------- */
+/* Four paper cards fan out from the bottom edge of the band and spread wider
+   when the band is hovered; a paper plane loops along a dashed route above them. */
+
+.publications .hero__scene {
+  display: none;
+}
+
+@keyframes fly {
+  0%   { offset-distance: 0%;   opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@media (min-width: 48rem) {
+  .publications .hero {
+    min-height: 15rem;
+  }
+
+  .publications .hero__scene {
+    display: block;
+    left: auto;
+    right: 3rem;
+    width: 20rem;
+  }
+
+  .publications .hero__scene svg {
+    top: 1.25rem;
+    height: 7.5rem;
+  }
+
+  .publications .hero__scene path {
+    stroke: rgba(243, 185, 77, .55);
+    stroke-width: 2;
+    stroke-dasharray: 3 8;
+    stroke-linecap: round;
+  }
+
+  .paper {
+    --r: 0deg;
+    --key: var(--teal-600);
+    position: absolute;
+    bottom: -2.75rem;
+    left: 50%;
     display: flex;
     flex-direction: column;
-    height: 100%;
-}
+    gap: .45rem;
+    width: 6.5rem;
+    height: 8.75rem;
+    margin-left: -3.25rem;
+    padding: .9rem .8rem;
+    border-radius: 10px;
+    background-image: linear-gradient(180deg, #fff, #E6F3F4);
+    box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .7);
+    transform-origin: 50% 125%;
+    transform: rotate(var(--r));
+    transition: transform 500ms cubic-bezier(.34, 1.56, .64, 1);
+  }
 
-.publication-header {
-    margin-bottom: 1rem;
-}
+  .paper::before {
+    content: "";
+    width: 1.7rem;
+    height: .55rem;
+    margin-bottom: .15rem;
+    border-radius: 3px;
+    background-color: var(--key);
+  }
 
-.publication-title {
-    font-weight: 700;
-    color: var(--primary-color);
-    margin-bottom: 0.5rem;
-    font-size: 1.05rem;
-    line-height: 1.4;
-}
+  .paper span {
+    height: .32rem;
+    border-radius: 2px;
+    background-color: var(--teal-100);
+  }
 
-.publication-authors {
-    color: var(--light-text);
-    font-style: italic;
-    margin-bottom: 0.6rem;
-    font-size: 0.9rem;
-    border-bottom: 1px dashed rgba(77, 109, 227, 0.2);
-    padding-bottom: 0.6rem;
-}
+  .paper span:nth-child(1) { width: 92%; background-color: var(--teal-200); }
+  .paper span:nth-child(2) { width: 70%; }
+  .paper span:nth-child(3) { width: 84%; }
+  .paper span:nth-child(4) { width: 55%; }
 
-.publication-details {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: auto; /* Push to bottom */
-}
+  .paper:nth-of-type(1) { --r: -21deg; --key: var(--teal-600); }
+  .paper:nth-of-type(2) { --r: -7deg;  --key: var(--amber); }
+  .paper:nth-of-type(3) { --r: 7deg;   --key: var(--plum-700); }
+  .paper:nth-of-type(4) { --r: 21deg;  --key: var(--coral); }
 
-.publication-journal-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-}
+  .publications .hero:hover .paper:nth-of-type(1) { --r: -30deg; }
+  .publications .hero:hover .paper:nth-of-type(2) { --r: -10deg; }
+  .publications .hero:hover .paper:nth-of-type(3) { --r: 10deg; }
+  .publications .hero:hover .paper:nth-of-type(4) { --r: 30deg; }
 
-.publication-journal {
-    color: var(--secondary-color);
-    font-size: 0.85rem;
-    font-weight: 500;
-}
-
-.publication-type-tag {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 0.3rem 0.6rem;
-    border-radius: 6px;
-    align-self: flex-start;
-}
-
-.publication-type-tag.journal {
-    background-color: rgba(107, 77, 227, 0.1);
-    color: #6B4DE3;
-    border: 1px solid rgba(107, 77, 227, 0.3);
-}
-
-.publication-type-tag.conference {
-    background-color: rgba(227, 77, 158, 0.1);
-    color: #E34D9E;
-    border: 1px solid rgba(227, 77, 158, 0.3);
-}
-
-.publication-type-tag.ds {
-    background-color: rgba(33, 150, 243, 0.1);
-    color: #2196F3;
-    border: 1px solid rgba(33, 150, 243, 0.3);
-}
-
-.publication-type-tag.rr {
-    background-color: rgba(77, 109, 227, 0.1);
-    color: #4D6DE3;
-    border: 1px solid rgba(77, 109, 227, 0.3);
-}
-
-.publication-type-tag.rt {
-    background-color: rgba(0, 150, 136, 0.1);
-    color: #009688;
-    border: 1px solid rgba(0, 150, 136, 0.3);
-}
-
-.publication-type-tag.mt {
-    background-color: rgba(255, 152, 0, 0.1);
-    color: #FF9800;
-    border: 1px solid rgba(255, 152, 0, 0.3);
-}
-
-.publication-type-tag.rd {
-    background-color: rgba(244, 67, 54, 0.1);
-    color: #F44336;
-    border: 1px solid rgba(244, 67, 54, 0.3);
-}
-
-.publication-type-tag.td {
-    background-color: rgba(121, 85, 72, 0.1);
-    color: #795548;
-    border: 1px solid rgba(121, 85, 72, 0.3);
-}
-
-.publication-links {
-    display: flex;
-    gap: 0.6rem;
-    align-items: center;
-    margin-left: auto; /* Push to right */
-}
-
-.publication-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.4rem 0.8rem;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    min-width: 143px;
-    text-align: center;
-    line-height: 1.2;
-}
-
-.publication-link i {
-    margin-left: 0.5rem;
-    font-size: 0.8rem;
-}
-
-.publication-link.paper-link {
-    color: white;
-    background-color: var(--primary-color);
-    border: none;
-}
-
-.publication-link.pdf-link {
-    color: white;
-    background-color: var(--accent-color);
-    border: none;
-    display: inline-flex;
-    align-items: center;
-}
-
-/* Hover Effects */
-.publication-item:hover {
-    transform: translateY(-5px) translateX(5px);
-    box-shadow: 0 15px 30px rgba(77, 109, 227, 0.15);
-}
-
-.publication-link:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .publication-details {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1rem;
-    }
-
-    .publication-journal-container {
-        margin-bottom: 0.5rem;
-    }
-
-    .publication-links {
-        margin-left: 0;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .publication-link {
-        width: 100%;
-    }
-}
-
-.hidden {
-    display: none !important;
+  /* Same curve as the dashed route above, shifted down by the svg's 1.25rem top offset. */
+  .plane {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 1.25rem;
+    color: var(--amber);
+    offset-path: path('M0 90 C 80 10, 200 10, 300 80');
+    offset-rotate: auto 0deg;
+    animation: fly 7s ease-in-out infinite;
+  }
 }

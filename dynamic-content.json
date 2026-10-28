@@ -1,12 +1,26 @@
 {
   "profile": {
     "name": "Antonio Della Porta",
-    "title": "Ph.D. Student",
-    "specialty": "Currently working on Gen AI Agents",
+    "title": "Ph.D. Student in Computer Science",
+    "affiliation": "SeSa Lab, University of Salerno",
+    "tagline": "Software engineer turned researcher. I spend my days asking large language models to write code, then poking around inside them to see why they wrote it that way. The goal: AI tools that developers can actually trust.",
+    "email": "adellaporta@unisa.it",
+    "updated": "October 2026",
+    "keywords": [
+      "Prompt Engineering",
+      "Mechanistic Software Engineering",
+      "LLM-based agents",
+      "Code generation",
+      "Software Engineering for AI"
+    ],
+    "abstract": "My background as a software engineer shapes how I do research: I want the AI we build to be reliable enough to use in real software, not just impressive in a demo. I study how we prompt large language models, whether the code they write is correct and safe, and how to get strong results from small, open models that anyone can run, not only the largest ones. My aim is to help make powerful, trustworthy AI something every team can build on, and to keep that future open and within reach.",
+    "photo": "assets/photo-2026.jpg",
+    "cvFile": "assets/dellaporta_cv.pdf",
     "socialLinks": {
-      "linkedin": "https://www.linkedin.com/in/antonio-della-porta-284800198/",
       "github": "https://github.com/atdepo",
-      "googleScholar": "https://scholar.google.com/citations?hl=en&user=tU51c0cAAAAJ"
+      "linkedin": "https://www.linkedin.com/in/antonio-della-porta-284800198/",
+      "googleScholar": "https://scholar.google.com/citations?hl=en&user=tU51c0cAAAAJ",
+      "orcid": "https://orcid.org/0000-0003-1860-8404"
     }
   },
   "about": {
@@ -16,21 +30,184 @@
       "Through my Master's Degree years I also gained experience working with industry partners on technical projects, gathering insights of the real problems software engineers have in practice."
     ]
   },
-  "research": [
+  "research": {
+    "intro": "Five threads run through my work: how we talk to large language models, what happens inside them when they write code, the agents built on them, and the engineering practices that make AI usable in real software.",
+    "areas": [
+      {
+        "id": "prompt-engineering",
+        "title": "Prompt Engineering",
+        "icon": "fa-solid fa-wand-magic-sparkles",
+        "accent": "teal",
+        "description": "The study of how the instructions given to large language models shape what they produce: prompt patterns, prompt quality and prompt smells, and the effect of wording and syntax on the correctness, maintainability and security of generated code.",
+        "related": [
+          "J4",
+          "J2",
+          "C12",
+          "C10",
+          "C9",
+          "C4",
+          "C3",
+          "C2"
+        ]
+      },
+      {
+        "id": "mechanistic-software-engineering",
+        "title": "Mechanistic Software Engineering",
+        "icon": "fa-solid fa-microscope",
+        "accent": "plum",
+        "description": "Mechanistic interpretability applied to code models: tracing the internal features and circuits that drive code generation, so that software engineering tools can rest on mechanisms that are understood rather than on black boxes, including in small, open models.",
+        "related": [
+          "C11"
+        ]
+      },
+      {
+        "id": "llm-based-agents",
+        "title": "LLM-based Agents",
+        "icon": "fa-solid fa-robot",
+        "accent": "amber",
+        "description": "Software agents built on large language models that act inside developers' tools: how their requirements are engineered, how they model the person they assist, and how they support tasks such as code comprehension in the IDE.",
+        "related": [
+          "C14",
+          "C13"
+        ]
+      },
+      {
+        "id": "software-engineering-for-ai",
+        "title": "Software Engineering for AI",
+        "icon": "fa-solid fa-gears",
+        "accent": "coral",
+        "description": "Software engineering practices applied to systems with machine-learning components: code quality in ML projects, interpretable and transparent models, the readiness of LLMs for emerging domains such as quantum software, and how these topics are taught.",
+        "related": [
+          "J3",
+          "C8",
+          "C7",
+          "C6",
+          "C5"
+        ]
+      },
+      {
+        "id": "socio-technical-software-engineering",
+        "title": "Socio-technical Software Engineering",
+        "icon": "fa-solid fa-people-arrows",
+        "accent": "teal-dark",
+        "description": "The social and organisational side of software development: community smells, the patterns in how teams communicate and organise that degrade both the community and the code, and the tools that detect and refactor them.",
+        "related": [
+          "J1",
+          "C1"
+        ]
+      }
+    ]
+  },
+  "places": [
     {
-      "icon": "handshake",
-      "title": "Generative AI Agents",
-      "description": "Developing autonomous AI systems that can understand complex instructions and execute sophisticated tasks with minimal human supervision."
+      "event": "ICSE 2027",
+      "date": "2027-04",
+      "city": "Dublin",
+      "country": "Ireland",
+      "cc": "IE",
+      "lat": 53.35,
+      "lng": -6.26,
+      "papers": [
+        "C14"
+      ]
     },
     {
-      "icon": "terminal",
-      "title": "Prompt Engineering",
-      "description": "Investigating the science of effectively communicating with large language models to improve their performance, reliability, and alignment with human intent."
+      "event": "ICSME 2026",
+      "date": "2026-09",
+      "city": "Benevento",
+      "country": "Italy",
+      "cc": "IT",
+      "lat": 41.13,
+      "lng": 14.782,
+      "papers": [
+        "C12",
+        "C13"
+      ]
     },
     {
-      "icon": "brain",
-      "title": "Cognitive Theories in LLMs",
-      "description": "Cognitive theories provide a lens to interpret how large language models process context, reason, and structure their outputs."
+      "event": "ICSE 2026",
+      "date": "2026-04",
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "cc": "BR",
+      "lat": -22.907,
+      "lng": -43.173,
+      "papers": [
+        "C11"
+      ]
+    },
+    {
+      "event": "MSR 2026",
+      "date": "2026-04",
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "cc": "BR",
+      "lat": -22.907,
+      "lng": -43.173,
+      "papers": [
+        "C10"
+      ]
+    },
+    {
+      "event": "Visiting researcher, Radboud University",
+      "kind": "visit",
+      "date": "2025-10",
+      "city": "Nijmegen",
+      "country": "Netherlands",
+      "cc": "NL",
+      "lat": 51.842,
+      "lng": 5.853,
+      "papers": []
+    },
+    {
+      "event": "SEAA 2025",
+      "date": "2025-09",
+      "city": "Salerno",
+      "country": "Italy",
+      "cc": "IT",
+      "lat": 40.682,
+      "lng": 14.768,
+      "papers": [
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "event": "Ital-IA 2025",
+      "date": "2025-06",
+      "city": "Trieste",
+      "country": "Italy",
+      "cc": "IT",
+      "lat": 45.65,
+      "lng": 13.776,
+      "papers": [
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "event": "EASE 2025",
+      "date": "2025-06",
+      "city": "Istanbul",
+      "country": "Turkey",
+      "cc": "TR",
+      "lat": 41.008,
+      "lng": 28.978,
+      "papers": [
+        "C4"
+      ]
+    },
+    {
+      "event": "Ital-IA 2024",
+      "date": "2024-05",
+      "city": "Naples",
+      "country": "Italy",
+      "cc": "IT",
+      "lat": 40.852,
+      "lng": 14.268,
+      "papers": [
+        "C2"
+      ]
     }
   ],
   "tracks": [
@@ -57,31 +234,56 @@
   ],
   "publications": [
     {
+      "title": "Engineering Requirements for Generative AI Agents: The BARD Process Theory",
+      "authors": "A. Cannavale, <b>A. Della Porta</b>, G. Voria, G.Recupito, M.T. Baldassarre, G. Catolino, F. Palomba, A. De Lucia, S. Lambiase",
+      "venue": "49th International Conference on Software Engineering (ICSE)",
+      "year": 2026,
+      "pdfFile": "C14.pdf",
+      "type": "conference",
+      "track": "rt"
+    },
+    {
+      "title": "Ask, Then Think: Does Socratic Prompting Help LLMs on Code Tasks?",
+      "authors": "<b>A. Della Porta</b>, J. Richards, L. Cammarota, S. Lambiase, F. Palomba, M. Wessel",
+      "venue": "Empirical Software Engineering (EMSE)",
+      "year": 2026,
+      "pdfFile": "J4.pdf",
+      "type": "journal",
+      "status": "Under revision",
+      "link": "https://doi.org/10.21203/rs.3.rs-11361240/v1"
+    },
+    {
       "title": "TARS: A Theory-of-Mind Agent for Personalized In-IDE Code Comprehension",
       "authors": "L. Todisco, <b>A. Della Porta</b>, S. Lambiase, F. Palomba",
-      "journal": "42nd International Conference on Software Maintenance and Evolution, Tool Demo Track (ICSME), 2026",
+      "venue": "42nd International Conference on Software Maintenance and Evolution (ICSME)",
+      "year": 2026,
       "pdfFile": "C13.pdf",
       "type": "conference",
       "track": "td"
     },
     {
       "title": "Are Large Language Models Ready for Quantum Software Engineering? A Multivocal Literature Review",
-      "authors": "<b>A. Della Porta</b>, S. Lambiase, A.De Lucia, F. Palomba",
-      "journal": "Under Major Revision",
+      "authors": "<b>A. Della Porta</b>, S. Lambiase, A. De Lucia, F. Palomba",
+      "venue": "Empirical Software Engineering (EMSE)",
+      "year": 2026,
       "pdfFile": "J3.pdf",
-      "type": "journal"
+      "type": "journal",
+      "status": "Under major revision",
+      "link": "https://doi.org/10.21203/rs.3.rs-10126259/v1"
     },
     {
       "title": "Understanding Prompt Quality and Its Relation to LLM-based Code Generation",
       "authors": "<b>A. Della Porta</b>, S. Lambiase, V. Pontillo, J. F. Ferreira, A. A. Rahman, C. Ragkhitwetsagul, F. Palomba",
-      "journal": "IEEE Transactions on Software Engineering",
+      "venue": "IEEE Transactions on Software Engineering (TSE)",
+      "year": 2026,
       "pdfFile": "J2.pdf",
       "type": "journal"
     },
     {
       "title": "The Language of Security: How Prompt Syntax Shapes Secure Code Generation in Open LLMs",
-      "authors": " M. Cicalese, <b>A. Della Porta</b>, S. Lambiase, E. Iannone, T. Hinrichs, R. Scandariato, F. Palomba",
-      "journal": "42nd International Conference on Software Maintenance and Evolution (ICSME), 2026",
+      "authors": "M. Cicalese, <b>A. Della Porta</b>, S. Lambiase, E. Iannone, T. Hinrichs, R. Scandariato, F. Palomba",
+      "venue": "42nd International Conference on Software Maintenance and Evolution (ICSME)",
+      "year": 2026,
       "pdfFile": "C12.pdf",
       "type": "conference",
       "track": "rt"
@@ -89,132 +291,248 @@
     {
       "title": "Rebuilding AI from the Small: The Path Toward Democratized Intelligence",
       "authors": "<b>A. Della Porta</b>",
-      "journal": "48th International Conference on Software Engineering (ICSE), 2026",
+      "venue": "48th International Conference on Software Engineering (ICSE)",
+      "year": 2026,
       "pdfFile": "C11.pdf",
       "type": "conference",
       "track": "ds"
     },
     {
       "title": "Ask, Then Think: Enhancing LLM Performance with Socratic Reasoning",
-      "authors": "<b>A. Della Porta</b>, J. Richards, L. Cammarota, S. Lambiase, F. Palomba, ",
-      "journal": "23rd International Mining Software Repositories Conference (MSR), 2026",
+      "authors": "<b>A. Della Porta</b>, J. Richards, L. Cammarota, S. Lambiase, F. Palomba",
+      "venue": "23rd International Conference on Mining Software Repositories (MSR)",
+      "year": 2026,
       "pdfFile": "C10.pdf",
       "type": "conference",
       "track": "rr"
     },
     {
       "title": "Toward Measuring Prompt Quality: A Preliminary Investigation on Prompt Smells",
-      "authors": "<b>A. Della Porta</b>, G. Voria, A. Abbate, R. Sulipano, S. Lambiase, G. Catolino, F. Palomba,",
-      "journal": "3rd Workshop on Software Quality Assurance for AI (SQA4AI), 2026",
+      "authors": "<b>A. Della Porta</b>, G. Voria, A. Abbate, R. Sulipano, S. Lambiase, G. Catolino, F. Palomba",
+      "venue": "3rd Workshop on Software Quality Assurance for AI (SQA4AI), co-located with SANER",
+      "year": 2026,
       "pdfFile": "C9.pdf",
       "type": "conference",
-      "track": "rt"
+      "track": "rt",
+      "link": "https://doi.org/10.1109/SANER-C67878.2026.00046"
     },
     {
       "title": "Teaching Software Engineering for Artificial Intelligence: An Experience Report",
       "authors": "F. Palomba, G. Voria, A. Parziale, V. Pentangelo, <b>A. Della Porta</b>, V. De Martino, G. Recupito, G. Giordano",
-      "journal": "Software Engineering and Advanced Applications (SEAA), 2025",
+      "venue": "51st Euromicro Conference on Software Engineering and Advanced Applications (SEAA)",
+      "year": 2025,
       "pdfFile": "C8.pdf",
       "type": "conference",
-      "track": "rt"
+      "track": "rt",
+      "link": "https://doi.org/10.1007/978-3-032-04207-1_15"
     },
     {
       "title": "An Evidence-Based Study on the Relationship of Software Engineering Practices on Code Smells in Python ML Projects",
       "authors": "G. Giordano, <b>A. Della Porta</b>, F. Ferrucci, F. Palomba",
-      "journal": "Software Engineering and Advanced Applications (SEAA), 2025",
+      "venue": "51st Euromicro Conference on Software Engineering and Advanced Applications (SEAA)",
+      "year": 2025,
       "pdfFile": "C7.pdf",
       "type": "conference",
-      "track": "rt"
+      "track": "rt",
+      "link": "https://doi.org/10.1007/978-3-032-04207-1_8"
     },
     {
       "title": "Transparent Machine Learning for Type 1 Diabetes Diagnosis from Gene Expression Data",
       "authors": "R. Carotenuto, V. Pentangelo, <b>A. Della Porta</b>, F. Palomba",
-      "journal": "5th National Conference on Artificial Intelligence (Ital-IA), 2025",
+      "venue": "5th National Conference on Artificial Intelligence (Ital-IA)",
+      "year": 2025,
       "pdfFile": "C6.pdf",
       "type": "conference",
-      "track": "rt"
+      "track": "rt",
+      "link": "https://ceur-ws.org/Vol-4121/Ital-IA_2025_paper_21.pdf"
     },
     {
       "title": "From Rules to Reports: Enhancing Diabetes Prediction Interpretability with Anchor and LLMs",
       "authors": "F. Festa, <b>A. Della Porta</b>, V. Pentangelo, F. Palomba",
-      "journal": "5th National Conference on Artificial Intelligence (Ital-IA), 2025",
+      "venue": "5th National Conference on Artificial Intelligence (Ital-IA)",
+      "year": 2025,
       "pdfFile": "C5.pdf",
       "type": "conference",
-      "track": "rt"
+      "track": "rt",
+      "link": "https://ceur-ws.org/Vol-4121/Ital-IA_2025_paper_20.pdf"
     },
     {
       "title": "Do Prompt Patterns Affect Code Quality? A First Empirical Assessment of ChatGPT-Generated Code",
-      "authors": "<b>A. Della Porta</b>, S.Lambiase, F. Palomba",
-      "journal": "International Conference on Evaluation and Assessment in Software Engineering (EASE), 2025",
+      "authors": "<b>A. Della Porta</b>, S. Lambiase, F. Palomba",
+      "venue": "29th International Conference on Evaluation and Assessment in Software Engineering (EASE)",
+      "year": 2025,
       "pdfFile": "C4.pdf",
       "type": "conference",
-      "track": "rt"
+      "track": "rt",
+      "link": "https://doi.org/10.1145/3756681.3756938"
     },
     {
       "title": "Unlocking Code Simplicity: The Role of Prompt Patterns in Managing LLM Code Complexity",
-      "authors": "<b>A. Della Porta</b>, G. Recupito, S.Lambiase, D. Di Nucci, F. Palomba",
-      "journal": "Software Quality Assurance For Artificial Intelligence (SQA4AI), 2025",
+      "authors": "<b>A. Della Porta</b>, G. Recupito, S. Lambiase, D. Di Nucci, F. Palomba",
+      "venue": "Workshop on Software Quality Assurance for AI (SQA4AI), co-located with SANER",
+      "year": 2025,
       "pdfFile": "C3.pdf",
       "type": "conference",
-      "track": "rt"
+      "track": "rt",
+      "link": "https://doi.org/10.1109/SANER-C66551.2025.00028"
     },
     {
       "title": "A Novel, Tool-Supported Catalog of Community Smell Symptoms",
-      "authors": "<b>A. Della Porta</b>, S.Lambiase, G. Catolino, F. Palomba, F. Ferrucci",
-      "journal": "Journal of Software Evolution and Process",
+      "authors": "<b>A. Della Porta</b>, S. Lambiase, G. Catolino, F. Palomba, F. Ferrucci",
+      "venue": "Journal of Software: Evolution and Process (JSEP)",
+      "year": 2025,
       "pdfFile": "J1.pdf",
-      "type": "journal"
+      "type": "journal",
+      "link": "https://doi.org/10.1002/smr.70067"
     },
     {
-      "title": "Using large language models to support software engineering documentation in waterfall life cycles: Are we there yet?",
+      "title": "Using Large Language Models to Support Software Engineering Documentation in Waterfall Life Cycles: Are We There Yet?",
       "authors": "<b>A. Della Porta</b>, V. De Martino, G. Recupito, C. Iemmino, G. Catolino, D. Di Nucci, F. Palomba",
-      "journal": "4th National Conference on Artificial Intelligence (ITAL-IA), 2024",
+      "venue": "4th National Conference on Artificial Intelligence (Ital-IA)",
+      "year": 2024,
       "pdfFile": "C2.pdf",
       "type": "conference",
-      "track": "mt"
+      "track": "mt",
+      "link": "https://ceur-ws.org/Vol-3762/523.pdf"
     },
     {
-      "title": "Community Smell Detection and Refactoring in SLACK: The CADOCS Project",
-      "authors": "G. Voria, V, Pentangelo, <b>A. Della Porta</b>, S. Lambiase, G. Catolino, F. Palomba, F. Ferrucci",
-      "journal": "International Conference on Software Maintenance and Evolution (ICSME), 2022",
+      "title": "Community Smell Detection and Refactoring in Slack: The CADOCS Project",
+      "authors": "G. Voria, V. Pentangelo, <b>A. Della Porta</b>, S. Lambiase, G. Catolino, F. Palomba, F. Ferrucci",
+      "venue": "38th International Conference on Software Maintenance and Evolution (ICSME)",
+      "year": 2022,
       "pdfFile": "C1.pdf",
       "type": "conference",
-      "track": "td"
+      "track": "td",
+      "link": "https://ieeexplore.ieee.org/document/9978263/"
     }
   ],
   "cv": {
     "education": [
       {
-        "title": "PhD in Computer Science",
+        "title": "Ph.D. in Computer Science",
         "institution": "University of Salerno",
-        "period": "Nov.2024 - Present",
-        "description": "Currently enjoying this one🫠"
+        "period": "Nov 2024 – Present",
+        "description": "Advisors: Fabio Palomba, Stefano Lambiase."
       },
       {
-        "title": "Master Degree in Software Engineering and IT Management",
+        "title": "M.Sc. in Computer Science: Software Engineering and IT Management",
         "institution": "University of Salerno",
-        "period": "Oct.2021 - Sept.2023",
-        "description": "<b>Thesis: \"A Novel, Tool-Supported Inspection Procedure to Diagnose Community Smells through the Analysis of Dominant Behaviors\"<br>Final Mark: 110/110 cum laude</b>"
+        "period": "Oct 2021 – Sep 2023",
+        "description": "Thesis: <i>A Novel, Tool-Supported Inspection Procedure to Diagnose Community Smells through the Analysis of Dominant Behaviors</i> (advisors F. Palomba, S. Lambiase). Final mark: 110/110 cum laude."
       },
       {
-        "title": "Bachelor Degree in Computer Science",
+        "title": "B.Sc. in Computer Science",
         "institution": "University of Salerno",
-        "period": "2018 - 2021",
-        "description": "<b>Thesis: \"Quantum Computing: Funzionamento e Applicazioni Di Un Modello Di Computazione Non Deterministico\"<br>Final Mark: 110/110 cum laude</b>"
+        "period": "Sep 2018 – Oct 2021",
+        "description": "Thesis: <i>Quantum Computing: Funzionamento e Applicazioni di un Modello di Computazione Non Deterministico</i> (advisor A. Di Crescenzo). Final mark: 110/110 cum laude."
       }
     ],
-    "research_experience": [
+    "experience": [
       {
-        "title": "Research Assistant",
-        "institution": "University of Salerno",
-        "period": "Jan.2024 - Oct.2024",
-        "description": "Worked on the project QualAI - Continuous Quality Assurance for AI Systems"
+        "title": "Visiting Researcher",
+        "institution": "Radboud University, Nijmegen",
+        "period": "Oct 2025 – Jan 2026",
+        "description": "Department of Software Science. Host: Mairieli Wessel."
       },
       {
-        "title": "Sofwtare Engineer",
+        "title": "Research Fellow",
+        "institution": "University of Salerno",
+        "period": "Jan 2024 – Oct 2024",
+        "description": "Project QualAI: Continuous Quality Assurance for AI Systems (coordinator F. Palomba)."
+      },
+      {
+        "title": "Software Engineer",
         "institution": "Minsait",
-        "period": "Jun.2021 - Dec.2023",
-        "description": "Throughout these years I have strengthen my abilities in software engineering, specializing in smart metering solutions that requires high-speed and efficient solutions."
+        "period": "Jun 2021 – Dec 2023",
+        "description": "Delivered smart metering solutions, translating client requirements into tailored systems for efficient resource management."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Teaching Assistant",
+        "institution": "University of Salerno",
+        "period": "2025 – 2026",
+        "description": "Software Engineering (Prof. F. Ferrucci, Prof. F. Palomba) and Software Engineering for Artificial Intelligence (Prof. F. Palomba). Delivered selected lectures and evaluated student projects."
+      }
+    ],
+    "awards": [
+      {
+        "title": "Distinguished Reviewer Award",
+        "institution": "ICSE 2026 Shadow Program Committee",
+        "period": "2025",
+        "description": ""
+      }
+    ],
+    "service": [
+      {
+        "role": "Program Committee Member",
+        "items": [
+          {
+            "venue": "International Conference on Software Engineering (ICSE’27)",
+            "year": "2026"
+          },
+          {
+            "venue": "International Conference on Automated Software Engineering, Artifact Evaluation Track (ASE’26)",
+            "year": "2026"
+          },
+          {
+            "venue": "International Symposium on Software Testing and Analysis, Artifact Evaluation Track (ISSTA’26)",
+            "year": "2026"
+          },
+          {
+            "venue": "Euromicro SEAA, Measurement, Peopleware and Innovation Track (SEAA’26)",
+            "year": "2026"
+          },
+          {
+            "venue": "Workshop on Empirical Studies for Quantum Software Engineering, 3rd ed. (E-QSE’26)",
+            "year": "2026"
+          },
+          {
+            "venue": "Mining Software Repositories, Junior PC (MSR’26)",
+            "year": "2025"
+          },
+          {
+            "venue": "TechDebt, Junior PC (TechDebt’26)",
+            "year": "2025"
+          },
+          {
+            "venue": "AIware, Datasets and Benchmarks Track (AIware’25)",
+            "year": "2025"
+          },
+          {
+            "venue": "International Conference on Software Engineering, Shadow PC (ICSE’26)",
+            "year": "2025"
+          },
+          {
+            "venue": "Workshop on Empirical Studies for Quantum Software Engineering, 1st ed. (E-QSE’24)",
+            "year": "2024"
+          }
+        ]
+      },
+      {
+        "role": "Student Volunteer",
+        "items": [
+          {
+            "venue": "International Conference on Software Maintenance and Evolution (ICSME’26)",
+            "year": "2026"
+          },
+          {
+            "venue": "International Conference on Software Engineering (ICSE’26)",
+            "year": "2026"
+          },
+          {
+            "venue": "Euromicro Conference on Software Engineering and Advanced Applications (SEAA’25)",
+            "year": "2025"
+          },
+          {
+            "venue": "International Conference on Evaluation and Assessment in Software Engineering (EASE’24)",
+            "year": "2024"
+          },
+          {
+            "venue": "International Summer School on Software Engineering (ISSSE’24)",
+            "year": "2024"
+          }
+        ]
       }
     ]
   }
