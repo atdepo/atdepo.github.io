@@ -5,7 +5,8 @@
 /* ---- Hero --------------------------------------------------------------- */
 
 .home .hero {
-  padding: 2.5rem 0 3rem;
+  --hero-pt: 2.5rem;
+  --hero-pb: 3rem;
 }
 
 .hero__grid {
@@ -110,7 +111,8 @@
 
 @media (min-width: 48rem) {
   .home .hero {
-    padding: 4rem 0 4.5rem;
+    --hero-pt: 4rem;
+    --hero-pb: 4.5rem;
   }
 
   .hero__grid {

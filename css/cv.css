@@ -199,7 +199,7 @@
     display: block;
     left: 47%;
     right: 27%;
-    top: 1.5rem;
+    top: calc(var(--header-h) + 1.5rem);
     bottom: auto;
     height: 7.5rem;
   }

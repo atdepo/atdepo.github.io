@@ -403,7 +403,7 @@
 
 @media (min-width: 48rem) {
   .publications .hero {
-    min-height: 15rem;
+    min-height: calc(15rem + var(--header-h));
   }
 
   .publications .hero__scene {

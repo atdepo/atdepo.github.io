@@ -59,7 +59,8 @@
   --wrap: 72rem;
   --measure: 40rem;
   --gutter: 1.25rem;
-  --header-h: 4rem;
+  --header-gap: .75rem;      /* space between the top of the window and the floating header */
+  --header-h: 4.25rem;       /* that gap plus the 3.5rem capsule */
 }
 
 /* ---- Reset -------------------------------------------------------------- */
@@ -358,9 +359,14 @@ main {
   background-color: var(--amber);
 }
 
-/* Page hero: title block in the band under the header. */
+/* Page hero: title block in the band. It slides up underneath the floating
+   header, so the capsule sits on the band itself; --hero-pt and --hero-pb are
+   the space above and below the content (pages override those, not the padding). */
 .hero {
-  padding: 3rem 0 3.25rem;
+  --hero-pt: 3rem;
+  --hero-pb: 3.25rem;
+  margin-top: calc(-1 * var(--header-h));
+  padding: calc(var(--header-h) + var(--hero-pt)) 0 var(--hero-pb);
 }
 
 .hero h1 {
@@ -502,10 +508,10 @@ main {
 
 /* Per-page decoration inside the band (research, publications, cv): absolutely
    positioned, behind the content, never interactive. Each page's stylesheet
-   places and animates its own pieces. */
+   places and animates its own pieces. It starts below the floating header. */
 .hero__scene {
   position: absolute;
-  inset: 0;
+  inset: var(--header-h) 0 0;
   z-index: 0;
   pointer-events: none;
 }
@@ -614,60 +620,129 @@ main {
 
 /* ---- Header ------------------------------------------------------------- */
 
+/* A floating capsule, not a bar. The header itself is transparent and sticks to
+   the top of the window; the page hero slides up underneath it (see .hero), so
+   at the top of a page the capsule sits on the band's glow and dot grid, and
+   further down it rides over the content. Clicks pass through the empty space
+   around the capsule. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: var(--teal-900);
-  color: var(--on-dark);
-  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  height: var(--header-h);
+  padding-top: var(--header-gap);
+  pointer-events: none;
 }
 
 .site-header__inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: var(--header-h);
+  height: calc(var(--header-h) - var(--header-gap));
+  margin-inline: -.75rem;
+  padding: 0 .5rem 0 .8rem;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 18px;
+  background-color: rgba(5, 45, 51, .92);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 18px 32px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+  color: var(--on-dark);
+  pointer-events: auto;
 }
 
+/* Brand: the monogram and the name. */
 .brand {
   display: inline-flex;
   align-items: center;
   gap: .6rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 1.06rem;
   letter-spacing: -0.01em;
   color: #fff;
   text-decoration: none;
+  white-space: nowrap;
 }
 
+.brand:hover {
+  color: #fff;
+}
+
+/* The monogram: an "A" whose crossbar is the amber wave that underlines every
+   page title, with the coral dot of the title tiles on its shoulder. Markup:
+   <span class="brand__mark"><svg viewBox="0 0 32 32"><path class="brand__legs"/>
+   <g class="brand__wave"><path/><path/></g></svg></span>; the first path in the
+   group is a wider stroke in the capsule colour that cuts the legs around the wave. */
 .brand__mark {
-  width: .7rem;
-  height: .7rem;
-  border-radius: 3px;
-  background-color: var(--teal-400);
-  transform: rotate(45deg);
-  transition: transform 300ms ease, background-color 140ms ease;
+  position: relative;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
 }
 
-.brand:hover .brand__mark {
-  transform: rotate(135deg);
-  background-color: var(--amber);
+.brand__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 260ms cubic-bezier(.34, 1.56, .64, 1);
 }
 
+.brand__legs {
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.brand__wave path {
+  stroke: var(--amber);
+  stroke-width: 2.7;
+}
+
+.brand__wave path:first-child {
+  stroke: var(--teal-950);
+  stroke-width: 5.6;
+}
+
+.brand__mark::after {
+  content: "";
+  position: absolute;
+  top: .1rem;
+  right: -.05rem;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background-color: var(--coral);
+  transition: transform 260ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.brand:hover .brand__mark svg {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.brand:hover .brand__mark::after {
+  transform: translate(2px, -3px) scale(1.25);
+}
+
+/* Navigation: icon + label. The current page carries the amber wave; the others
+   get a soft pill and a wiggling icon on hover. */
 .site-nav {
   display: flex;
   align-items: center;
-  gap: .25rem;
+  gap: .15rem;
 }
 
 .site-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: .45em;
-  padding: .45rem .8rem;
+  gap: .5em;
+  padding: .55rem .9rem;
   border-radius: var(--radius-pill);
   font-weight: 500;
   font-size: .95rem;
@@ -684,26 +759,51 @@ main {
 .site-nav i {
   font-size: .85em;
   color: var(--teal-400);
+  transition: transform 260ms cubic-bezier(.34, 1.56, .64, 1), color 140ms ease;
+}
+
+.site-nav a:hover i {
+  color: var(--amber);
+  transform: rotate(-12deg) scale(1.18);
 }
 
 .site-nav a[aria-current="page"] {
   color: #fff;
-  background-color: rgba(56, 182, 190, .18);
+  font-weight: 600;
+}
+
+.site-nav a[aria-current="page"] i {
+  color: var(--amber);
+}
+
+.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: .9rem;
+  right: .9rem;
+  bottom: .12rem;
+  height: 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6' viewBox='0 0 20 6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3' fill='none' stroke='%23F3B94D' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 20px 6px;
 }
 
 .nav-toggle {
   display: none;
   width: 2.6rem;
   height: 2.6rem;
-  border-radius: var(--radius-sm);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, .07);
   color: #fff;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   align-items: center;
   justify-content: center;
+  transition: background-color 140ms ease;
 }
 
-.nav-toggle:hover {
-  background-color: rgba(255, 255, 255, .08);
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+  background-color: rgba(56, 182, 190, .22);
 }
 
 /* ---- Footer ------------------------------------------------------------- */
@@ -1144,7 +1244,55 @@ mark {
   }
 
   .hero {
-    padding: 2.25rem 0 2.5rem;
+    --hero-pt: 2.25rem;
+    --hero-pb: 2.5rem;
+  }
+
+  /* Below this width the links no longer fit beside the name: they move into a menu. */
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  /* The menu drops out of the capsule as a card of its own. */
+  .site-nav {
+    display: none;
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: calc(100% + .5rem);
+    flex-direction: column;
+    align-items: stretch;
+    gap: .15rem;
+    padding: .5rem;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 18px;
+    background-color: var(--teal-950);
+    box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .65);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav a {
+    gap: .75em;
+    padding: .75rem .9rem;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+
+  .site-nav i {
+    width: 1.2em;
+    text-align: center;
+  }
+
+  /* In a column the wave would run the full width of the row: a tinted row instead. */
+  .site-nav a[aria-current="page"] {
+    background-color: rgba(56, 182, 190, .16);
+  }
+
+  .site-nav a[aria-current="page"]::after {
+    display: none;
   }
 }
 
@@ -1184,51 +1332,15 @@ mark {
     font-size: .68rem;
     letter-spacing: .03em;
   }
-
-  .nav-toggle {
-    display: inline-flex;
-  }
-
-  .site-nav {
-    display: none;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: .25rem;
-    padding: .75rem var(--gutter) 1rem;
-    background-color: var(--teal-900);
-    border-bottom: 1px solid rgba(255, 255, 255, .08);
-    box-shadow: 0 16px 24px -12px rgba(0, 0, 0, .4);
-  }
-
-  .site-nav.is-open {
-    display: flex;
-  }
-
-  .site-nav a {
-    padding: .7rem .9rem;
-    font-size: 1rem;
-  }
-
-  .site-header {
-    position: sticky;
-  }
-
-  .site-header__inner {
-    position: relative;
-  }
-
-  .site-header {
-    overflow: visible;
-  }
 }
 
 /* ---- Print and reduced motion ------------------------------------------- */
 
 @media print {
+  :root {
+    --header-h: 0rem;
+  }
+
   .site-header,
   .site-footer,
   .btn,
